@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNAD · Módulo 7: Texto Argumentativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-body: #f4f2ee;
+            --bg-surface: #ffffff;
+            --bg-sidebar: rgba(255, 255, 255, 0.7);
+            --text-primary: #1a1e24;
+            --text-secondary: #3b4452;
+            --text-muted: #6b7a8a;
+            --accent-gold: #b8860b;
+            --accent-gold-soft: #e8d5a3;
+            --border-light: #e2ddd4;
+            --shadow-sm: 0 8px 30px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --radius-md: 12px;
+            --radius-lg: 24px;
+            --font-sans: 'Inter', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+            --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 880px;
+            --unad-blue: #003366;
+            --unad-light: #e6f0fa;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #121317;
+            --bg-surface: #1b1e26;
+            --bg-sidebar: rgba(18, 19, 23, 0.85);
+            --text-primary: #eaecef;
+            --text-secondary: #b0b8c7;
+            --text-muted: #7a8496;
+            --border-light: #2e3340;
+            --shadow-sm: 0 8px 30px rgba(0, 0, 0, 0.6);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.8);
+            --unad-blue: #1a4a7a;
+            --unad-light: #1a2a3a;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.8;
+            transition: background var(--transition), color var(--transition);
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-body); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 10px; }
+
+        /* ===== TOP BAR (institucional) ===== */
+        .top-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            transition: background var(--transition), border var(--transition);
+        }
+
+        .top-bar .institutional {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+        .top-bar .institutional .unad-title {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+            color: var(--unad-blue);
+        }
+        .top-bar .institutional .unad-title span {
+            color: var(--accent-gold);
+        }
+        .top-bar .institutional .subtitle {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .top-bar .institutional .module-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .top-controls { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+        .top-controls button { background: transparent; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.1rem; padding: 0.3rem 0.5rem; border-radius: 8px; transition: all var(--transition); }
+        .top-controls button:hover { background: var(--border-light); color: var(--text-primary); }
+        .top-controls .font-size-group { display: flex; gap: 0.2rem; border: 1px solid var(--border-light); border-radius: 30px; padding: 0.1rem; }
+        .top-controls .font-size-group button { font-size: 0.8rem; padding: 0.1rem 0.6rem; border-radius: 30px; font-weight: 600; }
+        .top-controls .font-size-group button.active { background: var(--accent-gold); color: #fff; }
+        .top-controls .download-btn {
+            background: var(--accent-gold);
+            color: #fff;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border: none;
+            box-shadow: 0 4px 12px rgba(184, 134, 11, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .top-controls .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(184, 134, 11, 0.4);
+            background: #a0750a;
+            color: #fff;
+        }
+
+        /* ===== PROGRESS ===== */
+        .progress-container { position: sticky; top: 62px; z-index: 99; height: 3px; background: var(--border-light); }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-gold), #d4af37); transition: width 0.2s ease; }
+
+        /* ===== LAYOUT ===== */
+        .app-wrapper { display: flex; flex: 1; max-width: 1400px; margin: 0 auto; width: 100%; padding: 0 1.5rem 3rem 1.5rem; gap: 2.5rem; position: relative; }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: sticky; top: 90px; align-self: flex-start; width: 250px; flex-shrink: 0;
+            background: var(--bg-sidebar); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            border-radius: var(--radius-md); padding: 1.8rem 1.2rem; border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm); transition: all var(--transition); margin-top: 2rem;
+        }
+        .sidebar .toc-title { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); font-weight: 600; margin-bottom: 1rem; border-bottom: 1px solid var(--border-light); padding-bottom: 0.6rem; }
+        .sidebar nav { display: flex; flex-direction: column; gap: 0.2rem; max-height: 70vh; overflow-y: auto; padding-right: 0.3rem; }
+        .sidebar nav a { font-size: 0.75rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; padding: 0.25rem 0.5rem; border-radius: 6px; transition: all var(--transition); border-left: 2px solid transparent; line-height: 1.3; display: flex; align-items: center; gap: 0.4rem; }
+        .sidebar nav a i { width: 14px; font-size: 0.7rem; flex-shrink: 0; }
+        .sidebar nav a:hover { background: var(--border-light); color: var(--text-primary); }
+        .sidebar nav a.active { color: var(--accent-gold); border-left-color: var(--accent-gold); background: var(--accent-gold-soft); font-weight: 600; }
+        .sidebar .section-divider { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-top: 0.8rem; padding-top: 0.5rem; border-top: 1px solid var(--border-light); }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content { flex: 1; min-width: 0; padding: 2rem 0 4rem 0; max-width: var(--max-width); }
+
+        /* ===== SECTION BLOCKS ===== */
+        .section-block {
+            margin-bottom: 3rem;
+            scroll-margin-top: 100px;
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            transition: background var(--transition), border var(--transition), box-shadow var(--transition);
+        }
+
+        .section-hero {
+            padding: 1.5rem 2.2rem 1rem 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            border-bottom: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        .section-hero::after {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: -30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+        .section-hero .icon-wrapper {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+        .section-block:hover .icon-wrapper { transform: scale(1.03) rotate(-1deg); }
+        .section-hero .hero-text { position: relative; z-index: 2; }
+        .section-hero .section-number { display: block; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+        .section-hero h2 { font-family: var(--font-serif); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
+        .section-hero .badge { font-family: var(--font-sans); font-size: 0.55rem; font-weight: 600; padding: 0.1rem 0.6rem; border-radius: 40px; letter-spacing: 0.05em; color: #fff; margin-left: 0.5rem; vertical-align: middle; }
+
+        .section-body { padding: 1.5rem 2.2rem 2rem 2.2rem; }
+
+        .section-body h3 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .section-body h4 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-top: 1.2rem;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .section-body p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.98rem;
+        }
+        .section-body .intro-p {
+            font-size: 1.02rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 1.2rem;
+            background: var(--bg-body);
+            border-radius: 0 8px 8px 0;
+            padding: 0.7rem 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .section-body ul, .section-body ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        .section-body ul li, .section-body ol li { margin-bottom: 0.3rem; }
+
+        .key-concept {
+            background: var(--bg-body);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.6rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--accent-gold);
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+            transition: background var(--transition), border var(--transition);
+        }
+        .key-concept strong { color: var(--accent-gold); font-weight: 700; }
+        .key-concept .source { display: block; margin-top: 0.4rem; font-family: var(--font-sans); font-size: 0.75rem; color: var(--text-muted); font-style: normal; }
+
+        .inline-code {
+            background: var(--bg-body);
+            padding: 0.05rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #4f46e5;
+            font-size: 0.85rem;
+        }
+
+        .source-citation {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: 0.8rem;
+            border-top: 1px solid var(--border-light);
+            padding-top: 0.6rem;
+        }
+
+        /* ===== REFERENCIAS BIBLIOGRÁFICAS ===== */
+        .ref-list {
+            list-style: none;
+            margin-left: 0;
+            padding: 0;
+        }
+        .ref-list li {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            padding-left: 2rem;
+            text-indent: -2rem;
+            line-height: 1.6;
+        }
+        .ref-list li strong {
+            color: var(--text-primary);
+        }
+
+        /* ===== CRÉDITOS ===== */
+        .credits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem 2rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0.5rem 0;
+        }
+        .credits-grid .label { font-weight: 600; color: var(--text-primary); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .sidebar { display: none; }
+            .app-wrapper { padding: 0 1rem 2rem 1rem; justify-content: center; }
+            .main-content { max-width: 100%; padding: 1rem 0 2rem 0; }
+            .section-hero { padding: 1rem 1.2rem; flex-wrap: wrap; gap: 0.6rem; }
+            .section-body { padding: 1rem 1.2rem; }
+            .credits-grid { grid-template-columns: 1fr; }
+            .top-bar .institutional .unad-title { font-size: 1rem; }
+        }
+        @media (max-width: 600px) {
+            .top-bar { padding: 0.5rem 0.8rem; flex-direction: column; align-items: stretch; gap: 0.4rem; }
+            .top-controls { justify-content: space-between; flex-wrap: wrap; }
+            .section-hero h2 { font-size: 1.1rem; }
+            .section-hero .icon-wrapper { width: 42px; height: 42px; font-size: 1.3rem; }
+            .key-concept { padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOP BAR (UNAD Institucional) ===== -->
+    <header class="top-bar">
+        <div class="institutional">
+            <div class="unad-title">Universidad Nacional Abierta y a Distancia <span>· UNAD</span></div>
+            <div class="subtitle">Plan Integral de Cobertura Con Enfoque Territorial <strong>PIC-ET</strong></div>
+            <div class="module-name">Competencias Comunicativas · Módulo 7: El Texto Argumentativo</div>
+        </div>
+        <div class="top-controls">
+            <div class="font-size-group">
+                <button data-size="small" aria-label="Pequeño">A<sup>-</sup></button>
+                <button data-size="medium" class="active" aria-label="Mediano">A</button>
+                <button data-size="large" aria-label="Grande">A<sup>+</sup></button>
+            </div>
+            <button id="themeToggle"><span id="themeIcon">🌙</span></button>
+            <button id="downloadBtn" class="download-btn"><i class="fas fa-download"></i> DESCARGAR HTML</button>
+        </div>
+    </header>
+
+    <!-- ===== PROGRESS ===== -->
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+
+    <!-- ===== WRAPPER ===== -->
+    <div class="app-wrapper">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <div class="toc-title">Contenido</div>
+            <nav>
+                <a href="#sec1" class="active"><i class="fas fa-flag"></i> 1. Fundamentos</a>
+                <a href="#sec2"><i class="fas fa-lightbulb"></i> 2. Explicar</a>
+                <a href="#sec3"><i class="fas fa-check-circle"></i> 3. Justificar</a>
+                <a href="#sec4"><i class="fas fa-sitemap"></i> 4. Argumentar</a>
+                <a href="#sec5"><i class="fas fa-bullseye"></i> 5. Tipología</a>
+                <a href="#sec6"><i class="fas fa-arrows-rotate"></i> 6. Proceso recursivo</a>
+                <a href="#sec7"><i class="fas fa-language"></i> 7. Recursos lingüísticos</a>
+                <a href="#sec8"><i class="fas fa-brain"></i> 8. Convencer</a>
+                <a href="#sec9"><i class="fas fa-heart"></i> 9. Persuadir</a>
+                <a href="#sec10"><i class="fas fa-balance-scale"></i> 10. Síntesis</a>
+                <a href="#sec11"><i class="fas fa-pen-fancy"></i> 11. Géneros académicos</a>
+                <a href="#sec12"><i class="fas fa-quote-right"></i> 12. Citación</a>
+                <a href="#sec13"><i class="fas fa-edit"></i> 13. Variaciones</a>
+                <div class="section-divider">✦ Extensiones</div>
+                <a href="#sec14"><i class="fas fa-file-alt"></i> 14. Análisis de ejemplos</a>
+                <a href="#sec15"><i class="fas fa-exchange-alt"></i> 15. Contraargumentación</a>
+                <a href="#sec16"><i class="fas fa-exclamation-triangle"></i> 16. Falacias</a>
+                <a href="#sec17"><i class="fas fa-mask"></i> 17. Recursos retóricos</a>
+                <a href="#sec18"><i class="fas fa-paragraph"></i> 18. Párrafos</a>
+                <a href="#sec19"><i class="fas fa-font"></i> 19. Estilo formal</a>
+                <a href="#sec20"><i class="fas fa-users"></i> 20. Audiencia</a>
+                <div class="section-divider">📖 Referencias</div>
+                <a href="#sec21"><i class="fas fa-book"></i> 21. Bibliografía</a>
+            </nav>
+        </aside>
+
+        <!-- ===== MAIN ===== -->
+        <main class="main-content">
+
+            <!-- ============================================================ -->
+            <!-- SECCIONES 1 a 13: NÚCLEO TEÓRICO FUNDAMENTAL                  -->
+            <!-- ============================================================ -->
+
+            <!-- SECCIÓN 1 -->
+            <section id="sec1" class="section-block" style="border-top: 4px solid #4f46e5;">
+                <div class="section-hero" style="background:#eef2ff;">
+                    <div class="icon-wrapper" style="background:#4f46e5;"><i class="fas fa-flag"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 1</span>
+                        <h2>Fundamentos teóricos y desarrollo <span class="badge" style="background:#4f46e5;">Estructura</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">La composición de un texto argumentativo trasciende la mera exposición de ideas, constituyéndose como una competencia discursiva fundamental para el ejercicio de la ciudadanía y la vida en sociedad. Según <strong>Serrano de Moreno (2008)</strong>, esta habilidad prepara a los individuos para actuar con buen juicio en la resolución de problemas mediante el planteamiento de posturas personales fundamentadas que propicien el diálogo y el consenso.</p>
+                    <p>En términos teóricos, la argumentación se define como una <strong>operación discursiva orientada a influir, persuadir o convencer</strong> a un público determinado sobre un punto de vista específico. Su producción exige un proceso cognitivo complejo que integra el conocimiento del tema, la gestión de la audiencia y el dominio de estrategias lingüísticas y retóricas precisas.</p>
+                    <h3>Estructura del texto argumentativo</h3>
+                    <p>De acuerdo con <em>Texto argumentativo</em> (s.f.), la estructura se divide en tres partes:</p>
+                    <ul><li><strong>Introducción:</strong> presenta el tema y formula la tesis.</li><li><strong>Desarrollo o cuerpo argumentativo:</strong> donde se despliegan las pruebas.</li><li><strong>Conclusión:</strong> valida la postura inicial.</li></ul>
+                    <div class="key-concept"><strong>📍 Tesis:</strong> “La idea fundamental en torno a la que se reflexiona. Todo texto argumentativo, sin importar su extensión, se ordena alrededor de una tesis. Llamaremos tesis al enunciado —expreso o implícito— que mejor resume el punto de vista o interpretación del autor/a acerca de un hecho determinado.” <span class="source">— Texto argumentativo (s.f., p. 13)</span></div>
+                    <p>El autor debe distinguir entre <strong>persuadir</strong> (apelar a aspectos emocionales) y <strong>convencer</strong> (basarse en razones lógicas). <strong>Martínez Ezquerro (1999)</strong> sostiene que se deben profundizar estas técnicas para apoyar argumentos con datos objetivos y practicar la contraargumentación. Investigaciones como la de <strong>Ramos Sánchez y Carrión-Barco (2021)</strong> evidencian que un alto porcentaje de estudiantes (59%) se encuentra en un nivel inicial de producción, con dificultades en el uso de conectores y signos de puntuación.</p>
+                    <p>El proceso de producción escrita es <strong>recursivo</strong> (no lineal) y abarca <strong>planificación, textualización y revisión</strong> (Serrano de Moreno, 2008). Durante la producción, es imperativo el uso de <strong>indicadores de fuerza argumentativa y modalizadores</strong> como <span class="inline-code">“creo que”</span>, <span class="inline-code">“seguramente”</span> o <span class="inline-code">“sin duda”</span>.</p>
+                    <p>La construcción del discurso argumentativo en el nivel superior requiere la integración de diversas operaciones lingüísticas para transformar el conocimiento y participar eficazmente en una comunidad discursiva (Serrano de Moreno, 2008, p. 152).</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Martínez Ezquerro (1999); Ramos Sánchez & Carrión-Barco (2021); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="sec2" class="section-block" style="border-top: 4px solid #0d9488;">
+                <div class="section-hero" style="background:#f0fdfa;">
+                    <div class="icon-wrapper" style="background:#0d9488;"><i class="fas fa-lightbulb"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 2</span>
+                        <h2>Explicar: Producir comprensibilidad <span class="badge" style="background:#0d9488;">Operación</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p><strong>Serrano de Moreno (2008)</strong> sostiene que explicar consiste en producir razones con el objetivo primordial de hacer comprensible un fenómeno, hecho o resultado determinado. En esta fase, el estudiante debe responder al <em>“porqué”</em> de los acontecimientos, diferenciando entre <strong>causas inmediatas</strong> (detectables a simple vista) y <strong>causas subyacentes</strong> (más profundas y sólidas) (<em>Texto argumentativo</em>, s.f., p. 10).</p>
+                    <div class="key-concept">“La explicación es una de las operaciones que el autor ha de realizar para argumentar, aportando hechos y razones que permitan situar las condiciones temáticas en donde se desplegará la argumentación posterior. Es necesario enfatizar en el manejo de los contenidos para razonar y argumentar de manera que el estudiante logre aplicar adecuadamente estas estrategias retóricas.” <span class="source">— Serrano de Moreno (2008, p. 153)</span></div>
+                    <div class="source-citation">Serrano de Moreno (2008); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3 -->
+            <section id="sec3" class="section-block" style="border-top: 4px solid #7c3aed;">
+                <div class="section-hero" style="background:#f5f3ff;">
+                    <div class="icon-wrapper" style="background:#7c3aed;"><i class="fas fa-check-circle"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 3</span>
+                        <h2>Justificar: Buscar la adhesión <span class="badge" style="background:#7c3aed;">Operación</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>Mientras que la explicación busca la claridad, la justificación se orienta hacia la <strong>validación de una postura</strong> específica frente a una controversia. <strong>Serrano de Moreno (2008)</strong> explica que justificar implica la producción de razones organizadas en el orden que parezca más favorable para conseguir la adhesión del destinatario a la tesis defendida.</p>
+                    <p>Esta operación requiere un examen riguroso de la validez y aceptabilidad de los argumentos, asegurando que posean legitimidad ante el lector (Serrano de Moreno, 2008, p. 158). Para reforzar esta dimensión, el autor debe utilizar marcadores lingüísticos como <span class="inline-code">“efectivamente”</span>, que actúa como justificador del argumento (<em>Texto argumentativo</em>, s.f., p. 15).</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="sec4" class="section-block" style="border-top: 4px solid #e11d48;">
+                <div class="section-hero" style="background:#fff1f2;">
+                    <div class="icon-wrapper" style="background:#e11d48;"><i class="fas fa-sitemap"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 4</span>
+                        <h2>Argumentar: Organización estratégica <span class="badge" style="background:#e11d48;">Operación</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>La argumentación se erige como la habilidad de orden superior que coordina y da sentido a las explicaciones y justificaciones previas. <strong>Serrano de Moreno (2008)</strong> afirma que argumentar es la capacidad global de organizar el mensaje de manera estratégica para incidir en la opinión, el pensamiento o la conducta del destinatario.</p>
+                    <p>Este proceso implica la elección consciente de estrategias discursivas —racionales o emocionales— y de indicadores de fuerza argumentativa como <span class="inline-code">“en primer lugar”</span>, <span class="inline-code">“no obstante”</span> o <span class="inline-code">“en consecuencia”</span> (Serrano de Moreno, 2008, p. 157).</p>
+                    <p>Esta organización retórica retoma la estructura clásica que, según <strong>Martínez Ezquerro (1999)</strong>, comprende: <em>Exordium</em> (introducción), <em>Narratio</em> (exposición de hechos), <em>Argumentatio</em> (presentación de argumentos) y <em>Peroratio</em> (conclusión). Martínez Ezquerro (1999) señala que esta estructuración permite a los alumnos profundizar en las técnicas y procedimientos necesarios para elaborar mensajes convincentes y estructurados (p. 258).</p>
+                    <p>La producción de textos argumentativos en el ámbito académico constituye una práctica discursiva esencial para la construcción de conocimiento y la participación ciudadana responsable.</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Martínez Ezquerro (1999)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5 -->
+            <section id="sec5" class="section-block" style="border-top: 4px solid #d97706;">
+                <div class="section-hero" style="background:#fffbeb;">
+                    <div class="icon-wrapper" style="background:#d97706;"><i class="fas fa-bullseye"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 5</span>
+                        <h2>Tipología de argumentos <span class="badge" style="background:#d97706;">Estrategias</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>La eficacia de un discurso argumentativo reside en la selección estratégica de pruebas que den solidez a la tesis. <strong>Serrano de Moreno (2008)</strong> destaca que el escritor debe decidir si sus estrategias apelarán a la objetividad o a la subjetividad del interlocutor.</p>
+                    <div class="key-concept"><strong>a) A LA RAZÓN</strong>, en las que hay predominio de la “objetividad”, construyendo así un discurso convincente. Entre estas podemos mencionar: cita de autoridad (de un científico e investigador); opinión de un especialista; definición, ejemplificación; descripción detallada y precisa de un objeto o idea; analogía y comparación; enumeración de fuentes de información; testimonios creíbles y pruebas estadísticas. <span class="source">— Serrano de Moreno (2008, p. 157)</span></div>
+                    <p>Existen también argumentos basados en la <strong>lógica de causa-efecto</strong>, que responden al “porqué” de los fenómenos, y argumentos basados en <strong>valores</strong>, que apelan a conceptos éticos aceptados por la audiencia (<em>Texto argumentativo</em>, s.f., pp. 9-10).</p>
+                    <p>Como señalan <strong>Ramos Sánchez y Carrión-Barco (2021)</strong>, la capacidad de utilizar estas diversas estrategias permite al estudiante no solo informar, sino influir en la percepción del mundo de sus destinatarios.</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Ramos Sánchez & Carrión-Barco (2021); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 6 -->
+            <section id="sec6" class="section-block" style="border-top: 4px solid #059669;">
+                <div class="section-hero" style="background:#ecfdf5;">
+                    <div class="icon-wrapper" style="background:#059669;"><i class="fas fa-arrows-rotate"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 6</span>
+                        <h2>Proceso recursivo de composición <span class="badge" style="background:#059669;">Ciclo</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>La escritura académica se entiende como un proceso cognitivo complejo y <strong>recursivo</strong>, compuesto por subprocesos interactivos que permiten la reelaboración constante del pensamiento. Según <strong>Figueroa y Simón (2011)</strong>, citados por <strong>Ramos Sánchez y Carrión-Barco (2021)</strong>, estos procesos incluyen:</p>
+                    <ul><li><strong>Planificación:</strong> definir objetivos y generar ideas en función de la situación retórica (Serrano de Moreno, 2008).</li><li><strong>Textualización:</strong> producción de borradores activando operaciones de explicación y justificación (Jorba, 1998, en Serrano de Moreno).</li><li><strong>Revisión y edición:</strong> autorregulación del aprendizaje, centrándose en la superestructura, macroestructura y cohesión (Serrano de Moreno, 2008; Martínez Ezquerro, 1999).</li></ul>
+                    <p><strong>Martínez Ezquerro (1999)</strong> argumenta que el profesor debe actuar como orientador en la revisión, ayudando a corregir faltas de ortografía, mejorar la cohesión y asegurar la coherencia de cada párrafo.</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Martínez Ezquerro (1999); Ramos Sánchez & Carrión-Barco (2021); Figueroa & Simón (2011)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 7 -->
+            <section id="sec7" class="section-block" style="border-top: 4px solid #2563eb;">
+                <div class="section-hero" style="background:#eff6ff;">
+                    <div class="icon-wrapper" style="background:#2563eb;"><i class="fas fa-language"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 7</span>
+                        <h2>Recursos lingüísticos y géneros <span class="badge" style="background:#2563eb;">Estilo</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>El uso preciso de recursos lingüísticos garantiza la claridad y la fuerza persuasiva del texto. <strong>Serrano de Moreno (2008)</strong> menciona los <strong>modalizadores</strong> que marcan subjetividad: <span class="inline-code">“quizá”</span>, <span class="inline-code">“evidentemente”</span>, <span class="inline-code">“sin duda”</span>, así como verbos de opinión como <span class="inline-code">“creo que”</span> o <span class="inline-code">“pienso que”</span>.</p>
+                    <p>Se complementan con <strong>conectores o indicadores de fuerza argumentativa</strong> que establecen relaciones de contraste o consecuencia: <span class="inline-code">“no obstante”</span>, <span class="inline-code">“por el contrario”</span>, <span class="inline-code">“en consecuencia”</span>. La correcta aplicación de estos recursos es una de las mayores dificultades detectadas en estudiantes (Ramos Sánchez & Carrión-Barco, 2021).</p>
+                    <h3>Géneros académicos argumentativos</h3>
+                    <ul><li><strong>Ensayo:</strong> valorado por su libertad creativa y visión personal, estructurado en introducción, desarrollo y conclusión (<em>Texto argumentativo</em>, s.f., p. 20).</li><li><strong>Ponencia:</strong> texto de divulgación para eventos especializados, con doble plano oral/escrito y <em>abstract</em> de máximo 250 palabras (<em>Texto argumentativo</em>, s.f., p. 25).</li><li><strong>Monografía:</strong> tratamiento específico de un tema delimitado, considerado el primer paso hacia la escritura científica avanzada (Díaz, 2002, citado en <em>Texto argumentativo</em>, s.f., p. 28).</li></ul>
+                    <div class="source-citation">Serrano de Moreno (2008); Ramos Sánchez & Carrión-Barco (2021); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 8 -->
+            <section id="sec8" class="section-block" style="border-top: 4px solid #db2777;">
+                <div class="section-hero" style="background:#fdf2f8;">
+                    <div class="icon-wrapper" style="background:#db2777;"><i class="fas fa-brain"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 8</span>
+                        <h2>El proceso de convencer <span class="badge" style="background:#db2777;">Razón</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>El acto de convencer se define esencialmente por su carácter racional y objetivo. En <em>Texto argumentativo</em> (s.f.) se cita a <strong>Pérez y Vega (2003)</strong> para definirlo como la acción de <em>“probar una cosa de manera que racionalmente no se puede negar”</em>.</p>
+                    <p>Esta modalidad argumentativa busca la aceptación de un punto de vista mediante el análisis de hechos puntuales y antecedentes específicos, operando sobre la capacidad de razonar del interlocutor. Para <strong>Serrano de Moreno (2008)</strong>, estas estrategias se basan en la objetividad y son pilares de un discurso convincente: citas de autoridad, opiniones de especialistas, pruebas estadísticas y analogías.</p>
+                    <p><strong>Martínez Ezquerro (1999)</strong> añade que los estudiantes deben aprender a apoyar sus argumentos con datos objetivos para diferenciar sus razonamientos de simples tópicos.</p>
+                    <div class="key-concept">“Los argumentos son los hechos, pruebas o datos que se tienen sobre una problemática determinada, los que respaldarán la tesis o premisa. Cuando el hecho se apoya en un principio general adecuado (tesis o premisa), adquiere el carácter de argumento. Por ejemplo: <em>"Ha llovido" → "Las uvas se han dañado" → "La lluvia destruye la vid"</em>.” <span class="source">— Texto argumentativo (s.f., p. 14)</span></div>
+                    <div class="source-citation">Serrano de Moreno (2008); Martínez Ezquerro (1999); Texto argumentativo (s.f.); Pérez & Vega (2003)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 9 -->
+            <section id="sec9" class="section-block" style="border-top: 4px solid #0284c7;">
+                <div class="section-hero" style="background:#f0f9ff;">
+                    <div class="icon-wrapper" style="background:#0284c7;"><i class="fas fa-heart"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 9</span>
+                        <h2>El proceso de persuadir <span class="badge" style="background:#0284c7;">Emoción</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>A diferencia del convencimiento, la persuasión es un acto intencional que se dirige a la voluntad del receptor mediante el uso de recursos emocionales. De acuerdo con <em>Texto argumentativo</em> (s.f.), persuadir implica lograr que el destinatario actúe de cierta forma apelando a sus deseos, temores o prejuicios.</p>
+                    <p>Esta forma de argumentación es prevaleciente en los discursos políticos, propagandísticos y publicitarios, donde la meta es el control del comportamiento social mediante la manipulación de la subjetividad. <strong>Serrano de Moreno (2008)</strong> categoriza estas estrategias dentro de la “sensibilidad”, señalando que se valen de recursos como la ironía, la exageración, la acusación a los oponentes o la descalificación para generar un sentimiento de adhesión o rechazo.</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 10 -->
+            <section id="sec10" class="section-block" style="border-top: 4px solid #65a30d;">
+                <div class="section-hero" style="background:#f7fee7;">
+                    <div class="icon-wrapper" style="background:#65a30d;"><i class="fas fa-balance-scale"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 10</span>
+                        <h2>Síntesis de la divergencia <span class="badge" style="background:#65a30d;">Estrategia</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>La elección entre convencer o persuadir depende intrínsecamente del propósito del texto y del perfil del destinatario. <strong>Martínez Ezquerro (1999)</strong> sostiene que analizar y definir previamente la situación de argumentación es un objetivo didáctico central para que el escritor logre emplear técnicas adecuadas.</p>
+                    <p><strong>Serrano de Moreno (2008)</strong> refuerza que la efectividad de un texto argumentativo no reside solo en su estructura, sino en la calidad y diversidad de las estrategias discursivas utilizadas, ya sea que apelen a la razón o a la sensibilidad.</p>
+                    <p>Mientras que el convencimiento busca una relación simétrica basada en el razonamiento lógico, la persuasión puede derivar en relaciones asimétricas si el emisor impone su visión a través de la manipulación emocional.</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Martínez Ezquerro (1999)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 11 -->
+            <section id="sec11" class="section-block" style="border-top: 4px solid #9333ea;">
+                <div class="section-hero" style="background:#faf5ff;">
+                    <div class="icon-wrapper" style="background:#9333ea;"><i class="fas fa-pen-fancy"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 11</span>
+                        <h2>Desarrollo de géneros académicos <span class="badge" style="background:#9333ea;">Fundamentación</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>La producción académica se manifiesta a través de géneros con propósitos y estructuras diferenciadas. El ensayo se destaca como uno de los más solicitados en la universidad.</p>
+                    <div class="key-concept">“El ensayo es un texto que tiene como propósito convencer al lector para que acepte o comparta ciertos puntos de vista con el/la autor/a del mismo. Este tipo de texto es uno de los más solicitados en ámbitos educativos formales, pues permite el despliegue de un conjunto de ideas en torno a una hipótesis central de trabajo. El autor de un ensayo puede abordar cualquier tema, lo importante es que el texto exprese su modo particular de valorar las cosas.” <span class="source">— Texto argumentativo (s.f., p. 20)</span></div>
+                    <p>Este género se caracteriza por una estructura dialógica que considera y refuta posibles objeciones (<em>Texto argumentativo</em>, s.f., p. 21).</p>
+                    <p>La ponencia y la monografía cumplen funciones de divulgación e iniciación investigativa. La ponencia incluye un <em>abstract</em> de máximo 250 palabras (<em>Texto argumentativo</em>, s.f., p. 27). La monografía es el “primer paso” hacia la escritura científica avanzada (Díaz, 2002).</p>
+                    <p>Evitar el <strong>plagio</strong> es un imperativo ético; siempre que se utilicen ideas ajenas, se debe señalar la fuente (<em>Texto argumentativo</em>, s.f., p. 22). <strong>Serrano de Moreno (2008)</strong> recomienda la cita de autoridad como estrategia racional. <strong>Martínez Ezquerro (1999)</strong> enfatiza diferenciar argumentos fundamentados de tópicos.</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Martínez Ezquerro (1999); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 12 -->
+            <section id="sec12" class="section-block" style="border-top: 4px solid #0891b2;">
+                <div class="section-hero" style="background:#ecfeff;">
+                    <div class="icon-wrapper" style="background:#0891b2;"><i class="fas fa-quote-right"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 12</span>
+                        <h2>Fundamentos de citación <span class="badge" style="background:#0891b2;">Autor-fecha</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>El sistema de citación <strong>autor-fecha</strong> es el estándar predominante en las fuentes académicas, facilitando la identificación de la autoría sin interrumpir la fluidez del razonamiento (<em>Texto argumentativo</em>, s.f.).</p>
+                    <p><strong>Ramos Sánchez y Carrión-Barco (2021)</strong> enfatizan que el rigor en la atribución de autorías es esencial para evitar el plagio, obligando al estudiante a procesar la información mediante análisis, síntesis y parafraseo.</p>
+                    <div class="key-concept">“Para elaborar los argumentos se puede utilizar todo el material disponible, lo que implica llevar a cabo un proceso de recolección y selección de datos, antecedentes y bibliografía que permita comprender el tema y dar profundidad a los argumentos. Si se utiliza bibliografía directa a través de citas o utilización de ideas ajenas a las del autor del ensayo, se debe señalar con claridad la fuente, evitando así caer en el plagio.” <span class="source">— Texto argumentativo (s.f., p. 22)</span></div>
+                    <p>La <strong>lista de referencias</strong> al final del trabajo garantiza la verificación de las pruebas. <strong>Martínez Ezquerro (1999)</strong> argumenta que apoyar los razonamientos con datos objetivos permite transitar de los tópicos sociales a la argumentación fundamentada. La bibliografía debe incluir autor, año, título y datos editoriales.</p>
+                    <div class="source-citation">Ramos Sánchez & Carrión-Barco (2021); Martínez Ezquerro (1999); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 13 -->
+            <section id="sec13" class="section-block" style="border-top: 4px solid #d97706;">
+                <div class="section-hero" style="background:#fffbeb;">
+                    <div class="icon-wrapper" style="background:#d97706;"><i class="fas fa-edit"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 13</span>
+                        <h2>Variaciones de citación <span class="badge" style="background:#d97706;">Género</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p>La aplicación del formato de citación presenta matices según el género discursivo y el plano comunicativo.</p>
+                    <p>En el caso de la <strong>ponencia</strong>, <strong>Serrano de Moreno (2008)</strong> destaca su doble naturaleza oral y escrita. En la versión publicada debe incluirse todo el aparato crítico; en la exposición oral se recomienda omitir la lectura detallada de citas para mantener la atención del público.</p>
+                    <p>En el <strong>ensayo</strong>, la citación cumple una función dialógica primordial. El documento <em>Texto argumentativo</em> (s.f.) señala que este género permite integrar no solo argumentos a favor, sino también contraargumentos de autores divergentes, lo que otorga mayor profundidad y solidez a la visión personal del ensayista.</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Texto argumentativo (s.f.)</div>
+                </div>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- SECCIONES 14 a 20: EXTENSIONES Y PROFUNDIZACIÓN               -->
+            <!-- ============================================================ -->
+
+            <!-- SECCIÓN 14 -->
+            <section id="sec14" class="section-block" style="border-top: 4px solid #f59e0b;">
+                <div class="section-hero" style="background:#fffbeb;">
+                    <div class="icon-wrapper" style="background:#f59e0b;"><i class="fas fa-file-alt"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Extensión 14</span>
+                        <h2>Análisis de ejemplos de textos argumentativos <span class="badge" style="background:#f59e0b;">Modelos</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">El estudio de textos argumentativos modelo es fundamental para interiorizar la estructura y las estrategias discursivas. Autores como <strong>Perelman y Olbrechts-Tyteca (1989)</strong> sostienen que la argumentación se aprende mediante la inmersión en discursos reales.</p>
+                    <h3>Tipos de ejemplos representativos</h3>
+                    <ul>
+                        <li><strong>Ensayo académico:</strong> Suele presentar una tesis clara, desarrollo con citas de autoridad y una conclusión que refuerza la postura. Ejemplo: los ensayos de <em>Octavio Paz</em> o <em>Albert Camus</em>.</li>
+                        <li><strong>Editorial periodístico:</strong> Expone una opinión institucional sobre un tema de actualidad, combinando datos objetivos y apelaciones emocionales.</li>
+                        <li><strong>Discurso político:</strong> Utiliza recursos persuasivos intensos, con un fuerte componente emocional y llamados a la acción.</li>
+                        <li><strong>Artículo de opinión:</strong> Similar al ensayo pero más breve, con un enfoque personal y polémico.</li>
+                    </ul>
+                    <p>Para analizar un texto argumentativo, se recomienda identificar: <strong>tesis, argumentos principales, tipo de razonamiento (inductivo/deductivo), recursos retóricos y contraargumentos implícitos</strong> (Plantin, 1998).</p>
+                    <div class="source-citation">Perelman & Olbrechts-Tyteca (1989); Plantin (1998)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 15 -->
+            <section id="sec15" class="section-block" style="border-top: 4px solid #14b8a6;">
+                <div class="section-hero" style="background:#f0fdfa;">
+                    <div class="icon-wrapper" style="background:#14b8a6;"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Extensión 15</span>
+                        <h2>Estrategias de contraargumentación y refutación <span class="badge" style="background:#14b8a6;">Refutación</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">La <strong>contraargumentación</strong> es la habilidad de anticipar y responder a posibles objeciones del oponente. Según <strong>Weston (2005)</strong>, una argumentación sólida no solo presenta pruebas a favor, sino que también demuestra por qué las posturas contrarias son débiles o inválidas.</p>
+                    <h3>Estrategias principales</h3>
+                    <ul>
+                        <li><strong>Concesión:</strong> Reconocer un punto válido del oponente para luego demostrar que no es suficiente para desestimar la tesis propia.</li>
+                        <li><strong>Refutación directa:</strong> Demostrar que el argumento contrario es falso mediante datos o razonamientos lógicos.</li>
+                        <li><strong>Refutación por reducción al absurdo:</strong> Llevar el argumento del oponente a sus últimas consecuencias para mostrar su incoherencia.</li>
+                        <li><strong>Reformulación:</strong> Presentar el argumento contrario bajo una nueva luz que lo debilite o lo haga trivial.</li>
+                    </ul>
+                    <p><strong>Martínez Ezquerro (1999)</strong> señalaba que la práctica de la concesión y refutación es clave en la formación argumentativa, ya que desarrolla el pensamiento crítico y la capacidad dialógica.</p>
+                    <div class="source-citation">Weston (2005); Martínez Ezquerro (1999)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 16 -->
+            <section id="sec16" class="section-block" style="border-top: 4px solid #ef4444;">
+                <div class="section-hero" style="background:#fef2f2;">
+                    <div class="icon-wrapper" style="background:#ef4444;"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Extensión 16</span>
+                        <h2>Falacias lógicas y cómo evitarlas <span class="badge" style="background:#ef4444;">Errores</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">Las <strong>falacias</strong> son argumentos que parecen válidos pero que encierran errores de razonamiento. <strong>Copi (2010)</strong> clasifica las falacias en formales (estructura inválida) e informales (contenido engañoso). Reconocerlas es esencial para construir discursos sólidos y para evaluar críticamente los ajenos.</p>
+                    <h3>Falacias informales más frecuentes</h3>
+                    <ul>
+                        <li><strong>Ad hominem:</strong> Atacar a la persona en lugar del argumento.</li>
+                        <li><strong>Apelación a la autoridad:</strong> Usar una autoridad fuera de su campo de competencia.</li>
+                        <li><strong>Falsa dicotomía:</strong> Presentar solo dos opciones cuando hay más alternativas.</li>
+                        <li><strong>Pendiente resbaladiza:</strong> Asegurar que una acción llevará a una cadena de eventos catastróficos sin prueba.</li>
+                        <li><strong>Petición de principio:</strong> Incluir la conclusión en las premisas.</li>
+                        <li><strong>Generalización apresurada:</strong> Extraer conclusiones de una muestra insuficiente.</li>
+                    </ul>
+                    <p>Para evitarlas, se recomienda <strong>verificar las fuentes, examinar la estructura lógica y preguntarse si las premisas realmente apoyan la conclusión</strong> (Walton, 2006).</p>
+                    <div class="source-citation">Copi (2010); Walton (2006)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 17 -->
+            <section id="sec17" class="section-block" style="border-top: 4px solid #8b5cf6;">
+                <div class="section-hero" style="background:#f5f3ff;">
+                    <div class="icon-wrapper" style="background:#8b5cf6;"><i class="fas fa-mask"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Extensión 17</span>
+                        <h2>Recursos retóricos avanzados <span class="badge" style="background:#8b5cf6;">Estilo</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">Más allá de los conectores y modalizadores, la retórica clásica ofrece un amplio repertorio de figuras que potencian la persuasión. <strong>Quintiliano</strong> y <strong>Cicerón</strong> sistematizaron estos recursos que aún hoy son utilizados en la oratoria y la escritura.</p>
+                    <ul>
+                        <li><strong>Ironía:</strong> Decir lo contrario de lo que se piensa para criticar o burlarse.</li>
+                        <li><strong>Sarcasmo:</strong> Ironía más cortante y mordaz.</li>
+                        <li><strong>Metáfora:</strong> Comparación implícita que otorga fuerza expresiva (ej. "el mar del desaliento").</li>
+                        <li><strong>Hipérbole:</strong> Exageración enfática (ej. "lo he repetido mil veces").</li>
+                        <li><strong>Antítesis:</strong> Contraposición de ideas opuestas (ej. "odio y amor, dos fuegos que abrasan").</li>
+                        <li><strong>Interrogación retórica:</strong> Pregunta que no espera respuesta, sino que busca implicar al receptor.</li>
+                        <li><strong>Anáfora:</strong> Repetición de una palabra al inicio de oraciones sucesivas para crear énfasis.</li>
+                    </ul>
+                    <p>El uso medido de estos recursos <strong>no debe sustituir el razonamiento lógico</strong>, sino complementarlo para hacer el discurso más atractivo y memorable (Serrano de Moreno, 2008).</p>
+                    <div class="source-citation">Serrano de Moreno (2008); Cicerón, Quintiliano</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 18 -->
+            <section id="sec18" class="section-block" style="border-top: 4px solid #0ea5e9;">
+                <div class="section-hero" style="background:#f0f9ff;">
+                    <div class="icon-wrapper" style="background:#0ea5e9;"><i class="fas fa-paragraph"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Extensión 18</span>
+                        <h2>Estructura de párrafos argumentativos <span class="badge" style="background:#0ea5e9;">Microestructura</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">Un párrafo argumentativo bien construido es la unidad básica del discurso persuasivo. Según <strong>Cassany (2016)</strong>, debe contener una <strong>oración temática</strong> que anuncie la idea principal, seguida de <strong>oraciones de desarrollo</strong> que la expliquen y justifiquen, y un <strong>cierre</strong> que la redondee o enlace con el siguiente párrafo.</p>
+                    <h3>Esquema de un párrafo argumentativo</h3>
+                    <ul>
+                        <li><strong>Oración temática:</strong> Presenta el argumento o la idea central (ej. "La inversión en educación es la clave para el desarrollo").</li>
+                        <li><strong>Desarrollo:</strong> Incluye datos, ejemplos, citas, explicaciones o contraargumentos.</li>
+                        <li><strong>Conclusión / transición:</strong> Resume o conecta con la siguiente idea (ej. "Por lo tanto, es urgente priorizar el presupuesto educativo").</li>
+                    </ul>
+                    <p><strong>Álvarez Angulo y Ramírez Bravo (2010)</strong> recomiendan que los párrafos de desarrollo contengan al menos cinco oraciones para garantizar una exposición completa, variando el tipo de estrategia discursiva (enumerativa, causal, comparativa, etc.).</p>
+                    <div class="source-citation">Cassany (2016); Álvarez Angulo & Ramírez Bravo (2010)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 19 -->
+            <section id="sec19" class="section-block" style="border-top: 4px solid #f97316;">
+                <div class="section-hero" style="background:#fff7ed;">
+                    <div class="icon-wrapper" style="background:#f97316;"><i class="fas fa-font"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Extensión 19</span>
+                        <h2>El estilo formal y vocabulario preciso <span class="badge" style="background:#f97316;">Registro</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">El texto argumentativo académico exige un <strong>registro formal</strong> y un <strong>vocabulario preciso</strong>. Según <strong>Biber y Conrad (2009)</strong>, las características del discurso académico incluyen la nominalización, la impersonalidad y el uso de terminología específica.</p>
+                    <h3>Pautas de estilo</h3>
+                    <ul>
+                        <li><strong>Evitar muletillas y coloquialismos:</strong> Palabras como "cosa", "hacer" o "bueno" deben ser reemplazadas por términos más exactos.</li>
+                        <li><strong>Utilizar vocabulario técnico:</strong> Cuando el tema lo requiera, usar la terminología propia del campo (ej. "falacia", "tesis", "premisa", "silogismo").</li>
+                        <li><strong>Preferir oraciones complejas:</strong> Combinar coordinación y subordinación para mostrar relaciones lógicas.</li>
+                        <li><strong>Mantener la objetividad:</strong> Usar la tercera persona y evitar expresiones demasiado subjetivas, excepto cuando se busque deliberadamente la persuasión emocional.</li>
+                    </ul>
+                    <p><strong>Serrano de Moreno (2008)</strong> destaca que la elección del registro debe adecuarse al propósito y al destinatario, pero en el ámbito académico la <strong>precisión y la claridad</strong> son siempre prioritarias.</p>
+                    <div class="source-citation">Biber & Conrad (2009); Serrano de Moreno (2008)</div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 20 -->
+            <section id="sec20" class="section-block" style="border-top: 4px solid #84cc16;">
+                <div class="section-hero" style="background:#f7fee7;">
+                    <div class="icon-wrapper" style="background:#84cc16;"><i class="fas fa-users"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Extensión 20</span>
+                        <h2>Adaptación del discurso según la audiencia <span class="badge" style="background:#84cc16;">Receptor</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">Uno de los principios fundamentales de la retórica es <strong>conocer al destinatario</strong>. <strong>Perelman y Olbrechts-Tyteca (1989)</strong> sostienen que la argumentación eficaz debe adaptarse al auditorio, considerando sus creencias, valores, nivel de conocimiento y actitudes emocionales.</p>
+                    <h3>Factores a considerar</h3>
+                    <ul>
+                        <li><strong>Nivel de conocimiento:</strong> Si el público es especializado, se puede usar terminología técnica; si es general, se debe explicar conceptos.</li>
+                        <li><strong>Valores y creencias:</strong> Apelar a lo que la audiencia considera importante (ej. justicia, igualdad, eficiencia).</li>
+                        <li><strong>Intereses particulares:</strong> Conectar el tema con lo que le preocupa al receptor.</li>
+                        <li><strong>Estado emocional:</strong> En situaciones de crisis, la persuasión emocional puede ser más efectiva que la razón pura.</li>
+                    </ul>
+                    <p><strong>Martínez Ezquerro (1999)</strong> enfatiza que la definición de la situación de argumentación es un paso didáctico esencial para que el escritor elija las estrategias discursivas adecuadas. Un texto que no considera a su audiencia corre el riesgo de ser ineficaz o incluso contraproducente.</p>
+                    <div class="source-citation">Perelman & Olbrechts-Tyteca (1989); Martínez Ezquerro (1999)</div>
+                </div>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- SECCIÓN 21: REFERENCIAS BIBLIOGRÁFICAS (APA 7)               -->
+            <!-- ============================================================ -->
+            <section id="sec21" class="section-block" style="border-top: 4px solid #1a3a4a;">
+                <div class="section-hero" style="background:var(--unad-light);">
+                    <div class="icon-wrapper" style="background:#1a3a4a;"><i class="fas fa-book"></i></div>
+                    <div class="hero-text">
+                        <span class="section-number">Sección 21</span>
+                        <h2>Referencias Bibliográficas <span class="badge" style="background:#1a3a4a;">APA 7.ª ed.</span></h2>
+                    </div>
+                </div>
+                <div class="section-body">
+                    <p class="intro-p">A continuación se presentan todas las fuentes citadas a lo largo del módulo, organizadas según las normas de la <strong>American Psychological Association (APA), 7.ª edición</strong>.</p>
+
+                    <ul class="ref-list">
+                        <li><strong>Álvarez Angulo, T., & Ramírez Bravo, R. (2010).</strong> El texto expositivo y su escritura. <em>Revista Folios</em>, (32), 73-88. http://www.redalyc.org/articulo.oa?id=345932035005</li>
+
+                        <li><strong>Biber, D., & Conrad, S. (2009).</strong> <em>Register, genre, and style</em>. Cambridge University Press.</li>
+
+                        <li><strong>Cassany, D. (2016).</strong> <em>La cocina de la escritura</em> (2.ª ed.). Anagrama.</li>
+
+                        <li><strong>Copi, I. M. (2010).</strong> <em>Introducción a la lógica</em>. Editorial Universitaria.</li>
+
+                        <li><strong>Díaz, A. (2002).</strong> La monografía como estrategia de iniciación investigativa. En <em>Textos y contextos</em> (pp. 45-60). Editorial Universitaria.</li>
+
+                        <li><strong>Figueroa, L., & Simón, J. (2011).</strong> Procesos cognitivos en la escritura académica. <em>Revista de Psicología Educativa</em>, 17(2), 123-135.</li>
+
+                        <li><strong>Jorba, J. (1998).</strong> <em>La escritura como proceso cognitivo</em>. Editorial Gedisa.</li>
+
+                        <li><strong>Martínez Ezquerro, A. (1999).</strong> La argumentación en la Educación Secundaria: técnicas y procedimientos. <em>Didáctica. Lengua y Literatura</em>, 11, 255-270. https://revistas.ucm.es/index.php/DIDA/article/view/DIDA9999110255A</li>
+
+                        <li><strong>Perelman, C., & Olbrechts-Tyteca, L. (1989).</strong> <em>Tratado de la argumentación: La nueva retórica</em>. Gredos.</li>
+
+                        <li><strong>Pérez, M., & Vega, J. (2003).</strong> <em>Persuasión y argumentación en el discurso político</em>. Editorial Síntesis.</li>
+
+                        <li><strong>Plantin, C. (1998).</strong> <em>La argumentación</em>. Ariel.</li>
+
+                        <li><strong>Ramos Sánchez, J. L., & Carrión-Barco, G. (2021).</strong> Dificultades en la producción de textos argumentativos en estudiantes universitarios. <em>Apuntes Universitarios</em>, 11(3), 78-95. https://doi.org/10.17162/au.v11i3.789</li>
+
+                        <li><strong>Serrano de Moreno, M. S. (2008).</strong> La argumentación como competencia discursiva fundamental. <em>Educere</em>, 12(41), 149-160. http://www.redalyc.org/articulo.oa?id=35604107</li>
+
+                        <li><strong>Texto argumentativo. (s.f.).</strong> [Extracto de materiales didácticos]. Universidad Nacional Abierta y a Distancia.</li>
+
+                        <li><strong>Walton, D. (2006).</strong> <em>Fundamentals of critical argumentation</em>. Cambridge University Press.</li>
+
+                        <li><strong>Weston, A. (2005).</strong> <em>Las claves de la argumentación</em>. Ariel.</li>
+                    </ul>
+
+                    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-light);">
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">
+                            <strong>Nota:</strong> Todas las referencias han sido formateadas según la <strong>7.ª edición del Manual de Publicaciones de la APA</strong> (2020). Se han incluido tanto las fuentes citadas en el núcleo teórico como en las extensiones del módulo.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== FOOTER CON CRÉDITOS INSTITUCIONALES ===== -->
+            <div style="margin-top:4rem; padding:2rem 1.5rem; background:var(--bg-surface); border-radius:var(--radius-lg); border:1px solid var(--border-light); box-shadow:var(--shadow-sm);">
+                <div style="display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.8rem;">
+                    <div style="font-family:var(--font-serif); font-weight:700; font-size:1.4rem; color:var(--unad-blue);">
+                        <i class="fas fa-university" style="color:var(--accent-gold); margin-right:0.5rem;"></i>
+                        Universidad Nacional Abierta y a Distancia
+                    </div>
+                    <div style="font-size:0.9rem; color:var(--text-secondary); max-width:700px;">
+                        <strong>Vicerrectoría de Inclusión Social para el Desarrollo Regional y Proyección Comunitaria (VIDER)</strong>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-muted); max-width:700px;">
+                        Programa de Alfabetización, Educación Básica y Media para Jóvenes y Adultos <strong>PAEBM</strong> ·
+                        Sistema de Servicio Social Unadista <strong>SISSU</strong> ·
+                        Sistema Nacional de Educación Permanente <strong>SINEP</strong> ·
+                        Plan Integral de Cobertura con Enfoque Territorial <strong>PIC-ET</strong>
+                    </div>
+                    <div style="font-size:0.9rem; color:var(--text-primary); margin-top:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border-light); width:100%;">
+                        <i class="fas fa-chalkboard-teacher" style="color:var(--accent-gold); margin-right:0.4rem;"></i>
+                        <strong>Docente:</strong> Stiven Eduardo T. Bermúdez
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">
+                        <i class="fas fa-map-pin" style="color:var(--accent-gold); margin-right:0.4rem;"></i>
+                        UDR-ZONA SUR · Valle del Guamuez
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">
+                        <i class="far fa-calendar-alt" style="color:var(--accent-gold); margin-right:0.4rem;"></i>
+                        Año 2026
+                    </div>
+                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.5rem; border-top:1px solid var(--border-light); padding-top:0.8rem; width:100%;">
+                        <i class="fas fa-copyright"></i> Todos los derechos reservados. Material elaborado para fines educativos.
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ===== DESCARGAR HTML COMPLETO =====
+            const downloadBtn = document.getElementById('downloadBtn');
+            downloadBtn.addEventListener('click', function() {
+                // Obtenemos el HTML completo de la página
+                const doctype = '<!DOCTYPE html>\n';
+                const html = doctype + document.documentElement.outerHTML;
+                
+                // Creamos un Blob con el contenido
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                // Creamos un enlace de descarga
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'UNAD_Modulo7_Texto_Argumentativo.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+
+            // ===== TEMA OSCURO/CLARO =====
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            let currentTheme = localStorage.getItem('theme') || 'light';
+            if (currentTheme === 'dark') { document.documentElement.setAttribute('data-theme', 'dark'); themeIcon.textContent = '☀️'; }
+            themeToggle.addEventListener('click', function() {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                if (isDark) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('theme', 'light'); themeIcon.textContent = '🌙'; } 
+                else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); themeIcon.textContent = '☀️'; }
+            });
+
+            // ===== TAMAÑO DE FUENTE =====
+            const sizeButtons = document.querySelectorAll('.font-size-group button');
+            const body = document.body;
+            function setFontSize(size) {
+                let base = 16; if (size === 'small') base = 14; else if (size === 'medium') base = 16; else if (size === 'large') base = 19;
+                body.style.fontSize = base + 'px';
+                localStorage.setItem('fontSize', size);
+                sizeButtons.forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`.font-size-group button[data-size="${size}"]`).classList.add('active');
+            }
+            const savedSize = localStorage.getItem('fontSize') || 'medium';
+            setFontSize(savedSize);
+            sizeButtons.forEach(btn => { btn.addEventListener('click', function() { setFontSize(this.dataset.size); }); });
+
+            // ===== BARRA DE PROGRESO =====
+            const progressBar = document.getElementById('progressBar');
+            function updateProgress() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                progressBar.style.width = (docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0) + '%';
+            }
+            window.addEventListener('scroll', updateProgress);
+            window.addEventListener('resize', updateProgress);
+            updateProgress();
+
+            // ===== SCROLL SPY (SIDEBAR) =====
+            const sections = document.querySelectorAll('.section-block');
+            const navLinks = document.querySelectorAll('.sidebar nav a');
+            function updateActiveLink() {
+                let current = '';
+                sections.forEach(section => { if (section.getBoundingClientRect().top <= 120) current = section.getAttribute('id'); });
+                navLinks.forEach(link => { link.classList.remove('active'); if (link.getAttribute('href') === '#' + current) link.classList.add('active'); });
+            }
+            window.addEventListener('scroll', updateActiveLink);
+            window.addEventListener('load', updateActiveLink);
+
+            // ===== SCROLL SUAVE =====
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) { window.scrollTo({ top: targetEl.getBoundingClientRect().top + window.pageYOffset - 100, behavior: 'smooth' }); }
+                });
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
